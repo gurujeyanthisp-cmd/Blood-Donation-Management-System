@@ -7,8 +7,8 @@ The Blood Donation Management System is a web-based application designed to simp
 Technologies Used
 
 - Frontend: HTML, CSS, JavaScript
-- Backend: [Your Backend Technology]
-- Database: [Your Database]
+- Backend: PHP
+- Database: My SQL
 
 Key Features
 
@@ -22,7 +22,6 @@ Author
 
 Guru Jeyanthi S.
 B.E. Computer Science and Engineering
-Ramco Institute of Technology
 
 ---
 
