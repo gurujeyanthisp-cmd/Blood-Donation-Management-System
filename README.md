@@ -1,16 +1,16 @@
-🩸 Blood Donation Management System
+# Blood Donation Management System
 
-Project Overview
+# Project Overview
 
 The Blood Donation Management System is a web-based application designed to simplify blood donor registration, manage donor information, and handle blood requests efficiently. It aims to connect blood donors with people in need of blood through an organized platform.
 
-Technologies Used
+# Technologies Used
 
 - Frontend: HTML, CSS, JavaScript
 - Backend: PHP
 - Database: My SQL
 
-Key Features
+# Key Features
 
 - Donor Registration and Management
 - Blood Group Management
@@ -18,10 +18,9 @@ Key Features
 - Blood Request Management
 - Admin Dashboard
 
-Author
+# Author
 
 Guru Jeyanthi S.
-B.E. Computer Science and Engineering
 
 ---
 
