@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blood Donation Management System</title>
+<style>
+:root{--rd:#b71c1c;--rl:#ef5350;--r:#d32f2f;--bg:#fde8ec;--card:#fff;--tx:#333;--mu:#666;--bd:#e0c9cd;--ft:#e0e0e0;--ftt:#555;--th:#fbe9ec;--okb:#e8f5e9;--ok:#1b5e20;--erb:#ffebee;--wb:#fff8e1;--w:#7a5200;--ib:#e3f2fd;--i:#0d47a1;--inp:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1518;--card:#3a2024;--tx:#f1e4e6;--mu:#c9b0b4;--bd:#5c3a40;--ft:#2f2f2f;--ftt:#c8c8c8;--th:#4a2a30;--okb:#1d3a22;--ok:#a5d6a7;--erb:#4a1e22;--wb:#40351a;--w:#ffe082;--ib:#1a2f45;--i:#90caf9;--inp:#2d181b;--rd:#ff8a80}}
+:root[data-theme="dark"]{--bg:#2a1518;--card:#3a2024;--tx:#f1e4e6;--mu:#c9b0b4;--bd:#5c3a40;--ft:#2f2f2f;--ftt:#c8c8c8;--th:#4a2a30;--okb:#1d3a22;--ok:#a5d6a7;--erb:#4a1e22;--wb:#40351a;--w:#ffe082;--ib:#1a2f45;--i:#90caf9;--inp:#2d181b;--rd:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5;color:var(--tx);background:var(--bg);overflow-x:hidden}
+a{color:var(--rd)}
+header{background:linear-gradient(135deg,#b71c1c,#ef5350);color:#fff;text-align:center;padding:32px 16px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+header h1{margin:0 0 6px;font-size:2rem;line-height:1.25}header p{margin:0;font-size:1.15rem}
+main{flex:1 0 auto;width:100%;max-width:760px;margin:0 auto;padding:28px 16px 40px}
+main.wide{max-width:1050px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:28px;margin:0 auto 24px;width:100%}
+.form{max-width:560px}.narrow{max-width:440px}.ctr{text-align:center}
+h2.t{margin:0 0 20px;color:var(--rd);text-align:center;font-size:1.5rem}
+.welcome{text-align:center;margin-bottom:24px}.welcome h2{color:var(--rd);margin:0 0 8px}.welcome p{margin:0 auto;max-width:620px;color:var(--mu)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 22px;font:600 1rem inherit;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,#b71c1c,#ef5350);box-shadow:0 3px 8px rgba(183,28,28,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(183,28,28,.45)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.blk{display:block;width:100%;margin-top:8px}
+.btn.sec{background:var(--card);color:var(--rd);border:2px solid var(--r);padding:8px 18px;box-shadow:none}
+.row{display:flex;gap:16px;margin-bottom:22px}.row .btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;padding:16px 12px}
+.links{margin:0}.links a{font-weight:600;text-decoration:none}.links a:hover{text-decoration:underline}.links span{margin:0 12px;color:var(--bd)}
+.fg{margin-bottom:18px}label{display:block;margin-bottom:6px;font-weight:600}
+input,select{display:block;width:100%;padding:11px 12px;font:1rem inherit;font-family:inherit;color:var(--tx);background:var(--inp);border:1px solid var(--bd);border-radius:8px}
+input:focus,select:focus{outline:0;border-color:var(--r);box-shadow:0 0 0 3px rgba(211,47,47,.2)}
+.note{font-size:.9rem;color:var(--mu);margin:4px 0 14px}.back{text-align:center;margin:22px 0 0}.back a{font-weight:600;text-decoration:none}
+.alert{border-radius:8px;padding:12px 14px;margin-bottom:18px;border-left:5px solid}
+.ok{background:var(--okb);border-color:#2e7d32;color:var(--ok)}.er{background:var(--erb);border-color:var(--r);color:var(--rd)}.wa{background:var(--wb);border-color:#f9a825;color:var(--w)}.in{background:var(--ib);border-color:#1976d2;color:var(--i)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:18px}
+.dc{position:relative;background:var(--card);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:18px;border-top:4px solid var(--r)}
+.dc h4{margin:0 0 8px;padding-right:56px;word-break:break-word}.dc p{margin:4px 0;color:var(--mu);word-break:break-word}
+.bg{display:inline-block;min-width:44px;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#b71c1c,#ef5350);color:#fff;font-weight:700;text-align:center}
+.dc .bg{position:absolute;top:14px;right:14px}.bg.s{font-size:.85rem;padding:2px 8px;min-width:38px}
+.rt{color:var(--rd);text-align:center;margin:0 0 16px}
+.bar{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:24px}
+.stat{background:var(--card);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:24px;text-align:center;border-top:5px solid var(--r)}
+.stat b{display:block;font-size:2.6rem;color:var(--rd);line-height:1.1}.stat span{color:var(--mu)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{background:var(--th);color:var(--rd);font-size:.9rem}
+td.em{text-align:center;color:var(--mu);font-style:italic}
+footer{background:var(--ft);color:var(--ftt);text-align:center;padding:18px 16px;font-size:.92rem}footer p{margin:2px 0}
+@media (max-width:700px){header h1{font-size:1.5rem}.row{flex-direction:column}.card{padding:20px 16px}.stats{grid-template-columns:1fr}.bar{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><h1>🩸 Blood Donation Management System</h1><p>Donate Blood, Save Lives!</p></header>
+<main id="main">
+
+<section id="p-home">
+  <div class="welcome"><h2>Welcome!</h2><p>This website connects blood donors with people who urgently need blood. Register as a donor, search for available donors in your city, or submit a blood request. Every contribution can save a life.</p></div>
+  <div class="card ctr"><h2 class="t">How Can We Help You?</h2>
+    <div class="row"><a class="btn" href="#register">Register as Donor</a><a class="btn" href="#find-donor">Find Blood Donors</a><a class="btn" href="#request-blood">Request Blood</a></div>
+    <p class="links"><a href="#login">Login</a><span>|</span><a href="#dashboard">Dashboard</a></p></div>
+</section>
+
+<section id="p-register" hidden><div class="card form"><h2 class="t">Register as Blood Donor</h2>
+  <div id="r-msg" class="alert" hidden></div>
+  <div id="r-warn" class="alert wa" hidden><strong>⚠️ You cannot register through this form.</strong><br>Donors who have a disease or medical condition are not eligible to register here. Final donor eligibility must always be decided by qualified medical professionals. Please consult a doctor or your nearest blood bank.</div>
+  <form id="r-form" novalidate>
+    <div class="fg"><label for="r-name">Full Name</label><input id="r-name" maxlength="100" placeholder="Enter your full name" required></div>
+    <div class="fg"><label for="r-age">Age</label><input id="r-age" type="number" min="18" max="65" placeholder="18 - 65" required></div>
+    <div class="fg"><label for="r-bg">Blood Group</label><select id="r-bg" class="bgsel" required></select></div>
+    <div class="fg"><label for="r-phone">Phone Number</label><input id="r-phone" type="tel" inputmode="tel" maxlength="14" placeholder="e.g. 9876543210" required></div>
+    <div class="fg"><label for="r-city">City</label><input id="r-city" maxlength="100" placeholder="Enter your city" required></div>
+    <div class="fg"><label for="r-med">Do you have any disease or medical condition?</label><select id="r-med" required><option value="">-- Select --</option><option value="no">No</option><option value="yes">Yes</option></select></div>
+    <p class="note">Final eligibility to donate is always decided by qualified medical professionals.</p>
+    <button class="btn blk" id="r-btn" type="submit">Register</button>
+  </form><p class="back"><a href="#home">← Back to Home</a></p></div></section>
+
+<section id="p-find-donor" hidden><div class="card form"><h2 class="t">Find Blood Donors</h2>
+  <form id="f-form"><div class="fg"><label for="f-bg">Blood Group</label><select id="f-bg" class="bgsel any"></select></div>
+  <div class="fg"><label for="f-city">City</label><input id="f-city" maxlength="100" placeholder="Enter city (optional)"></div>
+  <button class="btn blk" type="submit">Search</button></form><p class="back"><a href="#home">← Back to Home</a></p></div>
+  <div id="f-res" hidden><h3 class="rt">Search Results <span id="f-count"></span></h3><div id="f-empty" class="alert in" hidden>😔 No matching donors were found. Try a different blood group or city.</div><div id="f-grid" class="grid"></div><p id="f-note" class="note ctr" hidden>For privacy, phone numbers are partly hidden. Full contact details are visible only to the blood bank administrator.</p></div>
+</section>
+
+<section id="p-request-blood" hidden><div class="card form"><h2 class="t">Request Blood</h2>
+  <div id="q-msg" class="alert" hidden></div>
+  <form id="q-form" novalidate>
+    <div class="fg"><label for="q-name">Patient Name</label><input id="q-name" maxlength="100" placeholder="Enter patient name" required></div>
+    <div class="fg"><label for="q-bg">Required Blood Group</label><select id="q-bg" class="bgsel" required></select></div>
+    <div class="fg"><label for="q-units">Units Required</label><input id="q-units" type="number" min="1" max="20" placeholder="1 - 20" required></div>
+    <div class="fg"><label for="q-hosp">Hospital Name</label><input id="q-hosp" maxlength="150" placeholder="Enter hospital name" required></div>
+    <div class="fg"><label for="q-city">City</label><input id="q-city" maxlength="100" placeholder="Enter city" required></div>
+    <div class="fg"><label for="q-phone">Contact Number</label><input id="q-phone" type="tel" inputmode="tel" maxlength="14" placeholder="e.g. 9876543210" required></div>
+    <button class="btn blk" type="submit">Submit Request</button>
+  </form><p class="back"><a href="#home">← Back to Home</a></p></div></section>
+
+<section id="p-login" hidden><div class="card form narrow"><h2 class="t">Login</h2>
+  <div id="l-msg" class="alert" hidden></div>
+  <form id="l-form"><div class="fg"><label for="l-user">Username or Email</label><input id="l-user" placeholder="Enter username or email" required autocomplete="username"></div>
+  <div class="fg"><label for="l-pass">Password</label><input id="l-pass" type="password" placeholder="Enter password" required autocomplete="current-password"></div>
+  <button class="btn blk" type="submit">Login</button></form>
+  <p class="note ctr">Demo admin: <b>admin</b> / <b>Admin@123</b></p>
+  <p class="back"><a href="#home">← Back to Home</a></p></div></section>
+
+<section id="p-dashboard" hidden>
+  <div class="bar"><a class="btn sec" href="#home">← Back to Home</a><button class="btn sec" id="d-out" type="button">Logout</button></div>
+  <h2 class="t" style="margin:8px 0 20px">Admin Dashboard</h2>
+  <div class="stats"><div class="stat"><b id="d-nd">0</b><span>Total Registered Donors</span></div><div class="stat"><b id="d-nr">0</b><span>Total Blood Requests</span></div></div>
+  <div class="card"><h2 class="t">Recent Donor Registrations</h2><div class="tw"><table><thead><tr><th>Name</th><th>Age</th><th>Blood Group</th><th>Phone</th><th>City</th><th>Registered</th></tr></thead><tbody id="d-td"></tbody></table></div></div>
+  <div class="card"><h2 class="t">Recent Blood Requests</h2><div class="tw"><table><thead><tr><th>Patient</th><th>Blood Group</th><th>Units</th><th>Hospital</th><th>City</th><th>Contact</th><th>Status</th><th>Requested</th></tr></thead><tbody id="d-tr"></tbody></table></div></div>
+</section>
+
+</main>
+<footer><p>© 2026 Blood Donation Management System. All rights reserved.</p><p><i>Every drop counts: give blood, give life. ❤️</i></p></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var PHONE=/^\+?[0-9]{10,13}$/,NAME=/^[\p{L} .'-]{2,100}$/u,GROUPS=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+var mem={};
+function load(k){try{var v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return mem[k]||[]}
+function save(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function sess(){try{return sessionStorage.getItem("bd_s")}catch(e){return mem.s||null}}
+function setSess(v){try{v?sessionStorage.setItem("bd_s",v):sessionStorage.removeItem("bd_s")}catch(e){}mem.s=v}
+function msg(el,cls,t){el.className="alert "+cls;el.textContent=t;el.hidden=false;el.scrollIntoView({block:"nearest"})}
+function mk(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+async function hash(pw,salt){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function fmt(t){return new Date(t).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}
+
+document.querySelectorAll(".bgsel").forEach(function(s){
+  s.appendChild(new Option(s.classList.contains("any")?"Any blood group":"-- Select blood group --",""));
+  GROUPS.forEach(function(g){s.appendChild(new Option(g,g))});
+});
+
+/* default admin (password stored as salted SHA-256 hash, never in plain text) */
+(async function(){var u=load("bd_users");if(!u.length){var salt=rnd();u.push({username:"admin",email:"admin@blooddonation.local",salt:salt,hash:await hash("Admin@123",salt)});save("bd_users",u)}})();
+
+/* ---------- Register ---------- */
+var med=$("r-med"),warn=$("r-warn"),rbtn=$("r-btn");
+function medCheck(){var y=med.value==="yes";warn.hidden=!y;rbtn.disabled=y;if(y)warn.scrollIntoView({block:"nearest"})}
+med.addEventListener("change",medCheck);
+$("r-form").addEventListener("submit",function(e){
+  e.preventDefault();var m=$("r-msg");m.hidden=true;
+  if(med.value==="yes"){medCheck();return}
+  var d={name:$("r-name").value.trim(),age:parseInt($("r-age").value,10),bg:$("r-bg").value,phone:$("r-phone").value.trim(),city:$("r-city").value.trim()};
+  if(!NAME.test(d.name))return msg(m,"er","Enter a valid full name (letters, spaces, dots, hyphens).");
+  if(isNaN(d.age)||d.age<18||d.age>65)return msg(m,"er","Donor age must be between 18 and 65.");
+  if(GROUPS.indexOf(d.bg)<0)return msg(m,"er","Please select a blood group.");
+  if(!PHONE.test(d.phone))return msg(m,"er","Enter a valid phone number (10 to 13 digits).");
+  if(!d.city)return msg(m,"er","City is required.");
+  if(med.value!=="no")return msg(m,"er","Please answer the medical condition question.");
+  var list=load("bd_donors");
+  if(list.some(function(x){return x.phone===d.phone}))return msg(m,"er","A donor with this phone number is already registered.");
+  d.at=Date.now();list.push(d);save("bd_donors",list);
+  e.target.reset();medCheck();msg(m,"ok","Thank you, "+d.name+"! You have been registered as a blood donor.");
+});
+
+/* ---------- Find donors ---------- */
+$("f-form").addEventListener("submit",function(e){
+  e.preventDefault();var bg=$("f-bg").value,c=$("f-city").value.trim().toLowerCase();
+  var r=load("bd_donors").filter(function(d){return(!bg||d.bg===bg)&&(!c||d.city.toLowerCase().indexOf(c)>=0)}).sort(function(a,b){return b.at-a.at});
+  var g=$("f-grid");g.textContent="";
+  r.forEach(function(d){var a=mk("article",null,"dc");a.appendChild(mk("span",d.bg,"bg"));a.appendChild(mk("h4",d.name));a.appendChild(mk("p","📍 "+d.city));a.appendChild(mk("p","📞 ******"+d.phone.slice(-3)));g.appendChild(a)});
+  $("f-count").textContent="("+r.length+")";$("f-empty").hidden=r.length>0;$("f-note").hidden=!r.length;$("f-res").hidden=false;
+});
+
+/* ---------- Request blood ---------- */
+$("q-form").addEventListener("submit",function(e){
+  e.preventDefault();var m=$("q-msg");m.hidden=true;
+  var d={name:$("q-name").value.trim(),bg:$("q-bg").value,units:parseInt($("q-units").value,10),hosp:$("q-hosp").value.trim(),city:$("q-city").value.trim(),phone:$("q-phone").value.trim()};
+  if(!NAME.test(d.name))return msg(m,"er","Enter a valid patient name.");
+  if(GROUPS.indexOf(d.bg)<0)return msg(m,"er","Please select the required blood group.");
+  if(isNaN(d.units)||d.units<1||d.units>20)return msg(m,"er","Units required must be a positive number (1 to 20).");
+  if(!d.hosp)return msg(m,"er","Hospital name is required.");
+  if(!d.city)return msg(m,"er","City is required.");
+  if(!PHONE.test(d.phone))return msg(m,"er","Enter a valid contact number (10 to 13 digits).");
+  d.status="PENDING";d.at=Date.now();var l=load("bd_requests");l.push(d);save("bd_requests",l);
+  e.target.reset();msg(m,"ok","Your blood request has been submitted. Please keep your phone available for contact.");
+});
+
+/* ---------- Login / logout ---------- */
+$("l-form").addEventListener("submit",async function(e){
+  e.preventDefault();var m=$("l-msg"),id=$("l-user").value.trim().toLowerCase(),pw=$("l-pass").value;
+  if(!id||!pw)return msg(m,"er","Username/email and password are required.");
+  var u=load("bd_users").filter(function(x){return x.username.toLowerCase()===id||x.email.toLowerCase()===id})[0];
+  if(!u||(await hash(pw,u.salt))!==u.hash)return msg(m,"er","Invalid username/email or password.");
+  setSess(u.username);e.target.reset();location.hash="dashboard";
+});
+$("d-out").addEventListener("click",function(){setSess(null);location.hash="login";setTimeout(function(){msg($("l-msg"),"ok","You have been logged out.")},0)});
+
+/* ---------- Dashboard ---------- */
+function fill(tb,items,cols,n){
+  tb.textContent="";
+  if(!items.length){var tr=mk("tr"),td=mk("td",n,"em");td.colSpan=cols.length;tr.appendChild(td);tb.appendChild(tr);return}
+  items.forEach(function(it){var tr=mk("tr");cols.forEach(function(c){var td=mk("td"),v=c(it);if(v&&v.badge){td.appendChild(mk("span",v.badge,"bg s"))}else td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
+}
+function dash(){
+  var d=load("bd_donors"),r=load("bd_requests");
+  $("d-nd").textContent=d.length;$("d-nr").textContent=r.length;
+  fill($("d-td"),d.slice().sort(function(a,b){return b.at-a.at}).slice(0,5),[function(x){return x.name},function(x){return x.age},function(x){return{badge:x.bg}},function(x){return x.phone},function(x){return x.city},function(x){return fmt(x.at)}],"No donors have registered yet.");
+  fill($("d-tr"),r.slice().sort(function(a,b){return b.at-a.at}).slice(0,5),[function(x){return x.name},function(x){return{badge:x.bg}},function(x){return x.units},function(x){return x.hosp},function(x){return x.city},function(x){return x.phone},function(x){return x.status},function(x){return fmt(x.at)}],"No blood requests have been submitted yet.");
+}
+
+/* ---------- Routing (#home, #register, #find-donor, #request-blood, #login, #dashboard) ---------- */
+var PAGES=["home","register","find-donor","request-blood","login","dashboard"];
+function route(){
+  var p=location.hash.slice(1);if(PAGES.indexOf(p)<0)p="home";
+  if(p==="dashboard"&&!sess()){location.replace("#login");msg($("l-msg"),"wa","Please log in as admin to view the dashboard.");return}
+  PAGES.forEach(function(n){$("p-"+n).hidden=n!==p});
+  $("main").className=p==="dashboard"?"wide":"";
+  if(p==="dashboard")dash();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
